@@ -17,7 +17,8 @@ function isProgressKey(k: string): boolean {
     k === "dentace-days" ||
     k === "dentace-recent" ||
     k === "dentace-last" ||
-    k === "dentace-plan"
+    k === "dentace-plan" ||
+    k === "dentace-review"
   );
 }
 
@@ -58,6 +59,21 @@ function mergeRecent(a: string, b: string): string {
 }
 function nonEmptyArr(s: string): boolean { try { return Array.isArray(JSON.parse(s)) && JSON.parse(s).length > 0; } catch { return false; } }
 
+/* Spaced-repetition ladder: keyed by `<testId>#<index>`, so the two devices are
+   merged card by card. The copy answered most recently wins — it already knows
+   about the earlier answer, since every answer moves `seen` forward. */
+function mergeReview(a: string, b: string): string {
+  type Card = { seen?: number };
+  let A: Record<string, Card>, B: Record<string, Card>;
+  try { A = JSON.parse(a); B = JSON.parse(b); } catch { return a; }
+  const out: Record<string, Card> = { ...B };
+  for (const [k, card] of Object.entries(A)) {
+    const other = out[k];
+    if (!other || (card.seen || 0) >= (other.seen || 0)) out[k] = card;
+  }
+  return JSON.stringify(out);
+}
+
 export function mergeSnaps(local: Snap, cloud: Snap): Snap {
   const out: Snap = {};
   const keys = new Set([...Object.keys(local), ...Object.keys(cloud)]);
@@ -71,6 +87,7 @@ export function mergeSnaps(local: Snap, cloud: Snap): Snap {
     else if (k === "dentace-recent") out[k] = mergeRecent(a, b);
     else if (k.startsWith("dentace-saq:")) out[k] = a.length >= b.length ? a : b;
     else if (k === "dentace-plan") out[k] = nonEmptyArr(a) ? a : b;
+    else if (k === "dentace-review") out[k] = mergeReview(a, b);
     else out[k] = a; // dentace-last and anything else: keep local
   });
   // keep dentace-last consistent with the merged recents

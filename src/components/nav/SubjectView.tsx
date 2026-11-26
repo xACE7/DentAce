@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { findYear, findSem, findSubject, lectureTokens, testTokens, pdfItems, extraTokens, glowClass } from "@/lib/content/nav";
+import { findYear, findSem, findSubject, lectureTokens, testTokens, pdfItems, extraTokens, subjectKey, glowClass } from "@/lib/content/nav";
 import { isDone, getScore, lecturePath, testPath } from "@/lib/progress";
 import { useProgressBump } from "@/lib/useProgressBump";
-import { useAuth } from "@/lib/auth/AuthProvider";
+import { useLocalFiles, localExtras } from "@/lib/localFiles";
 import { Bi, Emoji } from "@/lib/content/Bi";
 import { Dua } from "./Dua";
 import { NotFoundNote } from "./NotFoundNote";
@@ -15,7 +15,7 @@ export function SubjectView({ year: yId, sem: sId, sub: subId }: { year: string;
   const sub = findSubject(sem, subId);
   const [perf, setPerf] = useState({ ld: 0, lt: 0, lp: 0, tk: 0, tt: 0, ta: 0 });
   const bump = useProgressBump();
-  const auth = useAuth();
+  const local = useLocalFiles();
 
   useEffect(() => {
     if (!year || !sem || !sub) return;
@@ -38,7 +38,12 @@ export function SubjectView({ year: yId, sem: sId, sub: subId }: { year: string;
   const nLec = lectureTokens(year.id, sem.id, sub.id).length;
   const nTst = testTokens(year.id, sem.id, sub.id).length;
   const nPdf = pdfItems(year.id, sem.id, sub.id).length;
-  const nExt = extraTokens(year.id, sem.id, sub.id).length;
+  // Local-only attachments count towards the Extra card only when the manifest is
+  // there, i.e. when running from a tree that actually has the files. A subject
+  // whose Extra holds nothing but attachments therefore shows no card online.
+  const nExt =
+    extraTokens(year.id, sem.id, sub.id).length +
+    localExtras(local, subjectKey(year.id, sem.id, sub.id)).length;
 
   return (
     <main className="container" id="dmain">
@@ -77,7 +82,7 @@ export function SubjectView({ year: yId, sem: sId, sub: subId }: { year: string;
           {/* A card is only worth showing when that kind has something behind it:
               Diagnosis & Planning, for instance, carries extras but no lectures,
               tests or PDFs, and empty cards lead the reader to empty lists. */}
-          {nPdf && auth?.flags.pdfs !== false ? (
+          {nPdf && local ? (
             <Link className={`card ${g}`} href={`/list/${q}/pdf`}>
               <div className="ctitle"><Emoji e="📁" /><Bi v={{ en: "PDFs", ar: "ملفات PDF" }} /></div>
             </Link>

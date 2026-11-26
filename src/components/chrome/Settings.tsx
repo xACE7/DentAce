@@ -144,6 +144,22 @@ export function Settings() {
             <ChalkText>{"📅 خطة مذاكرة"}</ChalkText>
           </span>
         </Link>
+        <Link className="set-link" href="/exam">
+          <span className="en">
+            <ChalkText>{"📝 Build a custom exam"}</ChalkText>
+          </span>
+          <span className="ar">
+            <ChalkText>{"📝 امتحان مخصّص"}</ChalkText>
+          </span>
+        </Link>
+        <Link className="set-link" href="/review">
+          <span className="en">
+            <ChalkText>{"🔁 Review your misses"}</ChalkText>
+          </span>
+          <span className="ar">
+            <ChalkText>{"🔁 مراجعة الأخطاء"}</ChalkText>
+          </span>
+        </Link>
       </div>
     </div>
   );

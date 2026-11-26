@@ -1312,7 +1312,9 @@ export const CONTENT_INDEX: ContentIndex = {
       "9",
       "10",
       "11",
-      "12"
+      "12",
+      "13",
+      "14"
     ],
     "test": [
       "1",
@@ -1326,7 +1328,9 @@ export const CONTENT_INDEX: ContentIndex = {
       "9",
       "10",
       "11",
-      "12"
+      "12",
+      "13",
+      "14"
     ],
     "pdf": [
       {
@@ -1384,6 +1388,14 @@ export const CONTENT_INDEX: ContentIndex = {
       {
         "token": "12.5",
         "file": "/4th-year/4th-s1/fixed/pdf/fixed-12.5.pdf"
+      },
+      {
+        "token": "13",
+        "file": "/4th-year/4th-s1/fixed/pdf/fixed-13.pdf"
+      },
+      {
+        "token": "14",
+        "file": "/4th-year/4th-s1/fixed/pdf/fixed-14.pdf"
       }
     ],
     "extra": []
@@ -1399,7 +1411,8 @@ export const CONTENT_INDEX: ContentIndex = {
       "7",
       "8",
       "9",
-      "10"
+      "10",
+      "11"
     ],
     "test": [
       "1",
@@ -1411,7 +1424,8 @@ export const CONTENT_INDEX: ContentIndex = {
       "7",
       "8",
       "9",
-      "10"
+      "10",
+      "11"
     ],
     "pdf": [
       {
@@ -1477,6 +1491,10 @@ export const CONTENT_INDEX: ContentIndex = {
       {
         "token": "10",
         "file": "/4th-year/4th-s1/periodontics/pdf/periodontics-10.pdf"
+      },
+      {
+        "token": "11",
+        "file": "/4th-year/4th-s1/periodontics/pdf/periodontics-11.pdf"
       }
     ],
     "extra": [
@@ -1561,7 +1579,12 @@ export const CONTENT_INDEX: ContentIndex = {
       "7",
       "8",
       "9",
-      "10"
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
     ],
     "test": [
       "1",
@@ -1573,7 +1596,12 @@ export const CONTENT_INDEX: ContentIndex = {
       "7",
       "8",
       "9",
-      "10"
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
     ],
     "pdf": [
       {
@@ -1615,6 +1643,26 @@ export const CONTENT_INDEX: ContentIndex = {
       {
         "token": "10",
         "file": "/4th-year/4th-s1/research/pdf/research-10.pdf"
+      },
+      {
+        "token": "11",
+        "file": "/4th-year/4th-s1/research/pdf/research-11.pdf"
+      },
+      {
+        "token": "12",
+        "file": "/4th-year/4th-s1/research/pdf/research-12.pdf"
+      },
+      {
+        "token": "13",
+        "file": "/4th-year/4th-s1/research/pdf/research-13.pdf"
+      },
+      {
+        "token": "14",
+        "file": "/4th-year/4th-s1/research/pdf/research-14.pdf"
+      },
+      {
+        "token": "15",
+        "file": "/4th-year/4th-s1/research/pdf/research-15.pdf"
       }
     ],
     "extra": []
@@ -1776,6 +1824,14 @@ export const CONTENT_INDEX: ContentIndex = {
       {
         "token": "12.5",
         "file": "/4th-year/4th-s1/fixed/pdf/fixed-12.5.pdf"
+      },
+      {
+        "token": "13",
+        "file": "/4th-year/4th-s1/fixed/pdf/fixed-13.pdf"
+      },
+      {
+        "token": "14",
+        "file": "/4th-year/4th-s1/fixed/pdf/fixed-14.pdf"
       }
     ],
     "extra": []
@@ -1847,6 +1903,10 @@ export const CONTENT_INDEX: ContentIndex = {
       {
         "token": "10",
         "file": "/4th-year/4th-s1/periodontics/pdf/periodontics-10.pdf"
+      },
+      {
+        "token": "11",
+        "file": "/4th-year/4th-s1/periodontics/pdf/periodontics-11.pdf"
       }
     ],
     "extra": []

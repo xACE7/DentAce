@@ -228,6 +228,8 @@ export function ProfileView() {
         {/* actions */}
         <div className="pf-card pf-actions">
           <Link className="pf-link" href="/plan"><Emoji e="📅" /> <Bi v={{ en: "Build a study plan", ar: "ابنِ خطة مذاكرة" }} /></Link>
+          <Link className="pf-link" href="/exam"><Emoji e="📝" /> <Bi v={{ en: "Build a custom exam", ar: "ابنِ امتحانًا مخصّصًا" }} /></Link>
+          <Link className="pf-link" href="/review"><Emoji e="🔁" /> <Bi v={{ en: "Review your misses", ar: "راجع أخطاءك" }} /></Link>
           <Link className="pf-link" href="/dashboard"><Emoji e="📊" /> <Bi v={{ en: "Progress dashboard", ar: "لوحة التقدّم" }} /></Link>
           <button className="pf-signout" type="button" onClick={() => auth.signOut()}><Bi v={{ en: "Sign out", ar: "تسجيل الخروج" }} /></button>
         </div>

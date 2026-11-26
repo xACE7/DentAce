@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
-  findYear, findSem, findSubject, subjectBase, tokensForKind, pdfItems, isPractical, glowClass,
+  findYear, findSem, findSubject, subjectBase, subjectKey, tokensForKind, pdfItems, isPractical, glowClass,
 } from "@/lib/content/nav";
 import { isDone, lecturePath, testPath, extraPath, celebratedOnce } from "@/lib/progress";
 import { useProgressBump } from "@/lib/useProgressBump";
@@ -12,8 +12,8 @@ import { Bi, Emoji } from "@/lib/content/Bi";
 import { Dua } from "./Dua";
 import { NotFoundNote } from "./NotFoundNote";
 import { confetti } from "@/lib/confetti";
-import { openPdf } from "@/lib/pdf";
-import { supabase } from "@/lib/supabase";
+import { openLocalFile } from "@/lib/pdf";
+import { useLocalFiles, localExtras, attachmentLabel, attachmentKind } from "@/lib/localFiles";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 import type { Token } from "@/lib/content/contentIndex";
 import type { Kind } from "@/lib/content/types";
@@ -27,49 +27,35 @@ const LABEL: Record<Kind, [string, string]> = {
 };
 const PRACTICAL: [string, string] = ["Practical", "عملي"];
 
-type Item = { token: Token; href: string; isLecture: boolean; labelEn: string; labelAr: string; topicEn: string; topicAr: string; search: string };
+/* `attachment` marks an owner-only file (a .pptx, say) living in the private
+   Supabase bucket. It opens by signed URL instead of navigating to a page, and
+   it is only ever put into the list for the admin. */
+type Item = { token: Token; href: string; isLecture: boolean; attachment?: boolean; labelEn: string; labelAr: string; topicEn: string; topicAr: string; search: string };
 
 export function ListView({ year: yId, sem: sId, sub: subId, kind }: { year: string; sem: string; sub: string; kind: Kind }) {
   const { lang } = useTheme();
   const auth = useAuth();
+  const isAdmin = !!auth?.isAdmin;
   const year = findYear(yId);
   const sem = findSem(year, sId);
   const sub = findSubject(sem, subId);
   const [done, setDone] = useState<Record<string, boolean>>({});
   const [q, setQ] = useState("");
   const [filt, setFilt] = useState<"all" | "todo" | "done">("all");
-  // PDFs are served from the private Supabase 'pdfs' bucket, not the repo. List the
-  // bucket at runtime so cards show in production (where the files aren't in git);
-  // the on-disk index is only a local fallback. null = not loaded → use the index.
-  const [bucketPdfs, setBucketPdfs] = useState<{ token: string; file: string }[] | null>(null);
+  // PDFs and attachments are local only. The manifest is present when running
+  // from a tree that has them and absent on the deployed site, so it doubles as
+  // the gate: null → render neither kind of card.
+  const local = useLocalFiles();
   const bump = useProgressBump();
-
-  useEffect(() => {
-    setBucketPdfs(null);
-    if (kind !== "pdf" || !supabase || !year || !sem || !sub) return;
-    let alive = true;
-    const folder = `${subjectBase(year, sem, sub)}/pdf`;
-    (async () => {
-      const { data, error } = await supabase!.storage.from("pdfs")
-        .list(folder, { limit: 1000, sortBy: { column: "name", order: "asc" } });
-      if (!alive || error || !data) return;
-      const rows = data
-        .filter((f) => f.name.toLowerCase().endsWith(".pdf"))
-        .map((f) => ({ token: f.name.match(/-([\d-]+)\.pdf$/i)?.[1] ?? f.name.replace(/\.pdf$/i, ""), file: `/${folder}/${f.name}` }))
-        .sort((a, b) => (parseInt(a.token) || 0) - (parseInt(b.token) || 0) || a.token.localeCompare(b.token));
-      if (rows.length) setBucketPdfs(rows);
-    })();
-    return () => { alive = false; };
-  }, [kind, year, sem, sub]);
 
   const items: Item[] = useMemo(() => {
     if (!year || !sem || !sub) return [];
     const base = subjectBase(year, sem, sub);
     const rows: { token: Token; file?: string }[] =
       kind === "pdf"
-        ? (bucketPdfs ?? pdfItems(year.id, sem.id, sub.id)).map((p) => ({ token: p.token, file: p.file }))
+        ? pdfItems(year.id, sem.id, sub.id).map((p) => ({ token: p.token, file: p.file }))
         : tokensForKind(year.id, sem.id, sub.id, kind).map((token) => ({ token }));
-    return rows.map(({ token, file }) => {
+    const pages: Item[] = rows.map(({ token, file }) => {
       const isNum = typeof token === "number" || /^\d+$/.test(String(token));
       const prac = isNum && isPractical(sub.practical, kind, parseInt(String(token), 10));
       const href =
@@ -90,7 +76,25 @@ export function ListView({ year: yId, sem: sId, sub: subId, kind }: { year: stri
         search: `${labelEn} ${labelAr} ${topicEn} ${topicAr}`.toLowerCase(),
       };
     });
-  }, [year, sem, sub, kind, bucketPdfs]);
+
+    // Owner-only attachments sit at the end of the Extra list, named by the
+    // local-only manifest. On the deployed site there is no manifest, so this is
+    // empty and the files are not referenced anywhere in the shipped bundle.
+    const attItems: Item[] =
+      kind === "extra"
+        ? localExtras(local, subjectKey(year.id, sem.id, sub.id)).map((name, i) => {
+            const label = attachmentLabel(name);
+            const tag = attachmentKind(name);
+            return {
+              token: `f${i + 1}`, href: `/${base}/extra/${name}`, isLecture: false, attachment: true,
+              labelEn: label, labelAr: label, topicEn: `${tag} · local only`, topicAr: `${tag} · محلي فقط`,
+              search: `${label} ${tag} local only`.toLowerCase(),
+            };
+          })
+        : [];
+
+    return [...pages, ...attItems];
+  }, [year, sem, sub, kind, local]);
 
   useEffect(() => {
     if (!year || !sem || !sub) return;
@@ -100,7 +104,7 @@ export function ListView({ year: yId, sem: sId, sub: subId, kind }: { year: stri
     else if (kind === "test")
       items.forEach((it) => { d[String(it.token)] = isDone(testPath(year.id, sem.id, sub.id, it.token)); });
     else if (kind === "extra")
-      items.forEach((it) => { d[String(it.token)] = isDone(extraPath(year.id, sem.id, sub.id, it.token)); });
+      items.forEach((it) => { if (!it.attachment) d[String(it.token)] = isDone(extraPath(year.id, sem.id, sub.id, it.token)); });
     setDone(d);
   }, [items, year, sem, sub, kind, bump]);
 
@@ -116,14 +120,15 @@ export function ListView({ year: yId, sem: sId, sub: subId, kind }: { year: stri
 
   if (!year || !sem || !sub) return <NotFoundNote msg="Open the list from a subject card." />;
 
-  // Only PDFs can be hidden — lectures and tests are public for everyone.
-  const hidden = kind === "pdf" && auth?.flags.pdfs === false;
+  // PDFs are local only: without the manifest we are on the deployed site, where
+  // the files do not exist, so the list has nothing to offer anyone.
+  const hidden = kind === "pdf" && !local;
   if (hidden) {
     return (
       <main className="container" id="dmain">
         <section className="section">
           <div className="empty-note">
-            <Bi v={{ en: `${PLURAL[kind][0]} aren't available for your account.`, ar: `${PLURAL[kind][1]} غير متاحة لحسابك.` }} />
+            <Bi v={{ en: "PDFs are kept on the author’s machine and aren’t published with the site.", ar: "ملفات PDF محفوظة على جهاز المؤلّف ولا تُنشر مع الموقع." }} />
           </div>
         </section>
       </main>
@@ -197,10 +202,10 @@ export function ListView({ year: yId, sem: sId, sub: subId, kind }: { year: stri
                   </>
                 );
                 const cls = `card ${g}${isd ? " is-done" : ""}`;
-                return kind === "pdf" ? (
+                return kind === "pdf" || it.attachment ? (
                   <a key={String(it.token)} className={cls} hidden={!visible(it)} role="button" tabIndex={0} style={{ cursor: "pointer" }}
-                    onClick={(e) => { e.preventDefault(); if (it.href !== "#") void openPdf(it.href); }}
-                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (it.href !== "#") void openPdf(it.href); } }}>
+                    onClick={(e) => { e.preventDefault(); if (it.href !== "#") openLocalFile(it.href); }}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (it.href !== "#") openLocalFile(it.href); } }}>
                     {card}
                   </a>
                 ) : (

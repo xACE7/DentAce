@@ -61,6 +61,8 @@ export function Breadcrumbs() {
     search: ["Search", "بحث"],
     dashboard: ["Progress", "التقدّم"],
     plan: ["Study plan", "خطة المذاكرة"],
+    exam: ["Custom exam", "امتحان مخصّص"],
+    review: ["Review", "مراجعة الأخطاء"],
   };
 
   let crumbs: React.ReactNode[] = [];

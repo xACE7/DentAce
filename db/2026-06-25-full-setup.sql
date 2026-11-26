@@ -21,8 +21,6 @@ create table if not exists public.profiles (
   avatar_url    text,
   banned        boolean not null default false,
   show_pdfs     boolean not null default false,   -- hidden by default
-  show_tests    boolean not null default true,
-  show_lectures boolean not null default true,
   scope         text,                              -- '<year>/<sem>', e.g. '3rd/s1'
   created_at    timestamptz not null default now()
 );
@@ -32,8 +30,6 @@ alter table public.profiles add column if not exists email         text;
 alter table public.profiles add column if not exists avatar_url    text;
 alter table public.profiles add column if not exists banned        boolean not null default false;
 alter table public.profiles add column if not exists show_pdfs     boolean not null default false;
-alter table public.profiles add column if not exists show_tests    boolean not null default true;
-alter table public.profiles add column if not exists show_lectures boolean not null default true;
 alter table public.profiles add column if not exists scope         text;
 alter table public.profiles add column if not exists created_at    timestamptz not null default now();
 
@@ -68,8 +64,6 @@ begin
     new.banned    := coalesce(new.banned, false);
   elsif tg_op = 'UPDATE' and not public.is_admin() then
     new.show_pdfs     := old.show_pdfs;
-    new.show_tests    := old.show_tests;
-    new.show_lectures := old.show_lectures;
     new.banned        := old.banned;
   end if;
   return new;
@@ -171,7 +165,7 @@ create policy "activity read own or admin" on public.activity
   for select to authenticated using (auth.uid() = user_id or public.is_admin());
 
 -- ---------------------------------------------------------------------------
--- 6) STORAGE — avatars (public) + pdfs (private)
+-- 6) STORAGE — avatars (public) + pdfs (private, now unused)
 -- ---------------------------------------------------------------------------
 insert into storage.buckets (id, name, public) values ('avatars', 'avatars', true)
   on conflict (id) do update set public = true;

@@ -6,6 +6,8 @@ import type { Quiz, SaqPart } from "@/lib/content/types";
 import { findSubject, findSem, findYear, testTokens } from "@/lib/content/nav";
 import { DUAS } from "@/lib/site-config";
 import { testPath, setScore, markToday, pushRecent, getSaqDraft, setSaqDraft, clearSaqDraft, isDone, setDone } from "@/lib/progress";
+import { recordAnswer, recordBatch } from "@/lib/review";
+import type { Origin } from "@/lib/exam";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { logActivity } from "@/lib/activity";
 import { asset } from "@/lib/asset";
@@ -63,14 +65,23 @@ function Foot({ next, pal }: { next?: ReactNode; pal?: ReactNode }) {
   );
 }
 
-export function QuizEngine({ quiz, year, sem, sub, n }: { quiz: Quiz; year: string; sem: string; sub: string; n: string }) {
+/* `origins` marks where each MCQ came from. A normal test passes nothing and the
+   questions are assumed to be its own; a custom exam or a review session passes
+   one entry per MCQ so the spaced-repetition ladder credits the right card.
+   `customId` replaces the test id for drafts/score/recents, and suppresses the
+   prev/next test footer, which means nothing for a paper drawn from many tests. */
+export function QuizEngine({ quiz, year, sem, sub, n, origins, customId, backHref, defaultMinutes }: {
+  quiz: Quiz; year: string; sem: string; sub: string; n: string;
+  origins?: Origin[]; customId?: string; backHref?: string; defaultMinutes?: number;
+}) {
   const MCQ = quiz.mcqs;
   const SAQ = quiz.saqs || [];
-  const testId = testPath(year, sem, sub, n);
+  const custom = !!customId;
+  const testId = customId || testPath(year, sem, sub, n);
   const auth = useAuth();
 
   // ordered neighbour tests (skip gaps) + done state
-  const toks = testTokens(year, sem, sub).map(String);
+  const toks = custom ? [] : testTokens(year, sem, sub).map(String);
   const tIdx = toks.indexOf(String(n));
   const prevHref = tIdx > 0 ? `/test/${year}/${sem}/${sub}/${toks[tIdx - 1]}` : null;
   const nextHref = tIdx >= 0 && tIdx < toks.length - 1 ? `/test/${year}/${sem}/${sub}/${toks[tIdx + 1]}` : null;
@@ -92,7 +103,7 @@ export function QuizEngine({ quiz, year, sem, sub, n }: { quiz: Quiz; year: stri
   const [examLen, setExamLen] = useState(0);
   const [order, setOrder] = useState<number[]>(() => MCQ.map((_, i) => i));
   const [cur, setCur] = useState(0);
-  const [minutes, setMinutes] = useState(20);
+  const [minutes, setMinutes] = useState(defaultMinutes && defaultMinutes > 0 ? defaultMinutes : 20);
   const [dua, setDua] = useState("رَبِّ زِدْني عِلْمًا");
 
   const tick = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -109,7 +120,7 @@ export function QuizEngine({ quiz, year, sem, sub, n }: { quiz: Quiz; year: stri
     setDrafts(SAQ.map((_, i) => getSaqDraft(testId, i)));
     document.body.classList.add("test");
     const subj = findSubject(findSem(findYear(year), sem), sub);
-    pushRecent({ h: testId, t: `${subj?.name ?? sub} · Test ${n}`, k: "test" });
+    pushRecent({ h: custom ? backHref || "/exam" : testId, t: custom ? quiz.title || "Custom exam" : `${subj?.name ?? sub} · Test ${n}`, k: "test" });
     markToday();
     return () => {
       document.body.classList.remove("test", "qexam", "qsolo");
@@ -130,6 +141,9 @@ export function QuizEngine({ quiz, year, sem, sub, n }: { quiz: Quiz; year: stri
     if (locked[i]) return;
     setChosen((p) => p.map((c, j) => (j === i ? v : c)));
     setLocked((p) => p.map((l, j) => (j === i ? true : l)));
+    // practice mode locks one answer per question, so this is the real attempt:
+    // feed it to the ladder too, not just the timed exam.
+    recordAnswer(origins?.[i]?.test ?? testId, origins?.[i]?.i ?? i, v === correctVis[i]);
   }
   const reveal = (i: number) => submitted || (!examOn && locked[i]);
 
@@ -175,7 +189,14 @@ export function QuizEngine({ quiz, year, sem, sub, n }: { quiz: Quiz; year: stri
     // persist score + auto-mark done (still uncheckable from the dashboard)
     const s = chosen.filter((c, i) => c === correctVis[i]).length;
     setScore(testId, { s, max: MCQ.length });
-    setDone(testId, true); setDoneState(true);
+    // feed the spaced-repetition ladder: a question you got wrong comes back,
+    // one you got right climbs a box. Unanswered counts as wrong.
+    recordBatch(MCQ.map((_, i) => ({
+      test: origins?.[i]?.test ?? testId,
+      i: origins?.[i]?.i ?? i,
+      correct: chosen[i] === correctVis[i],
+    })));
+    if (!custom) { setDone(testId, true); setDoneState(true); }
     void logActivity({ userId: auth?.user?.id, kind: "test", ref: `${year}/${sem}/${sub}/${n}`, title: quiz.title || `Test ${n}`, seconds: examLen - Math.max(0, remain), score: s, max: MCQ.length });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -336,14 +357,21 @@ export function QuizEngine({ quiz, year, sem, sub, n }: { quiz: Quiz; year: stri
         </section>
       ) : null}
 
-      {/* prev test · mark done · next test (hidden in exam mode via CSS) */}
-      <nav className="study-nav">
-        {prevHref ? <Link className="study-pg" href={prevHref}>← Prev test</Link> : <span className="study-pg off">← Prev test</span>}
-        <button className={"study-done" + (done ? " on" : "")} type="button" onClick={toggleDone}>
-          {done ? "✓ Done" : "Mark done"}
-        </button>
-        {nextHref ? <Link className="study-pg" href={nextHref}>Next test →</Link> : <span className="study-pg off">Next test →</span>}
-      </nav>
+      {/* prev test · mark done · next test (hidden in exam mode via CSS).
+          A custom paper has no neighbours — offer a way back to the builder. */}
+      {custom ? (
+        <nav className="study-nav">
+          <Link className="study-pg" href={backHref || "/exam"}>← Build another</Link>
+        </nav>
+      ) : (
+        <nav className="study-nav">
+          {prevHref ? <Link className="study-pg" href={prevHref}>← Prev test</Link> : <span className="study-pg off">← Prev test</span>}
+          <button className={"study-done" + (done ? " on" : "")} type="button" onClick={toggleDone}>
+            {done ? "✓ Done" : "Mark done"}
+          </button>
+          {nextHref ? <Link className="study-pg" href={nextHref}>Next test →</Link> : <span className="study-pg off">Next test →</span>}
+        </nav>
+      )}
     </>
   );
 }

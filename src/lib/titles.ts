@@ -177,6 +177,10 @@ export const TITLES: Record<string, TitleEntry> = {
     "e": "Phase 1 Periodontal Therapy",
     "a": "المعالجة حول السنّية المرحلة 1"
   },
+  "4th-year/4th-s1/periodontics|11": {
+    "e": "Scaling and Root Planing 2",
+    "a": "التقليح وتسوية الجذر 2"
+  },
   "4th-year/4th-s1/oral-surgery|1": {
     "e": "Instruments in Oral Surgery",
     "a": "أدوات جراحة الفم"
@@ -200,6 +204,14 @@ export const TITLES: Record<string, TitleEntry> = {
   "4th-year/4th-s1/fixed|12": {
     "e": "Porcelain-Fused-to-Metal Crowns",
     "a": "التيجان الخزفية الملتحمة بالمعدن"
+  },
+  "4th-year/4th-s1/fixed|13": {
+    "e": "Working Cast and Dies",
+    "a": "النموذج العملي والقوالب"
+  },
+  "4th-year/4th-s1/fixed|14": {
+    "e": "Dental Waxes",
+    "a": "الشموع السنّية"
   },
   "4th-year/4th-s1/operative|1": {
     "e": "Examination, Diagnosis & Treatment Planning I",
@@ -252,6 +264,26 @@ export const TITLES: Record<string, TitleEntry> = {
   "4th-year/4th-s1/research|10": {
     "e": "Study Design II — Experimental Studies",
     "a": "تصميم الدراسة 2 — الدراسات التجريبية"
+  },
+  "4th-year/4th-s1/research|11": {
+    "e": "Sample Size",
+    "a": "حجم العيّنة"
+  },
+  "4th-year/4th-s1/research|12": {
+    "e": "Sampling Designs",
+    "a": "تصاميم المعاينة"
+  },
+  "4th-year/4th-s1/research|13": {
+    "e": "Data Collection Tools & Methods",
+    "a": "أدوات وطرائق جمع البيانات"
+  },
+  "4th-year/4th-s1/research|14": {
+    "e": "Central Tendency and Dispersion",
+    "a": "النزعة المركزية والتشتّت"
+  },
+  "4th-year/4th-s1/research|15": {
+    "e": "The Normal Distribution Curve",
+    "a": "منحني التوزيع الطبيعي"
   },
   "3rd-year/3rd-s1/ocih|1": {
     "e": "Anatomy of Salivary Glands",

@@ -18,6 +18,7 @@ import "@/styles/nav/card.css";
 import "@/styles/nav/misc.css";
 import "@/styles/nav/responsive.css";
 import "@/styles/nav/list.css";
+import "@/styles/nav/exam.css";
 import "@/styles/themes.css";
 import { SkipLink } from "@/components/chrome/SkipLink";
 
