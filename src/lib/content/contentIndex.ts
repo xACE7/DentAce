@@ -1499,7 +1499,8 @@ export const CONTENT_INDEX: ContentIndex = {
     ],
     "extra": [
       "1",
-      "2"
+      "2",
+      "3"
     ]
   },
   "4th/s1/oral-surgery": {

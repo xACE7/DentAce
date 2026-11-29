@@ -935,6 +935,11 @@ export const TITLES: Record<string, TitleEntry> = {
     "a": "حالات وتصنيف ونظافة وسكّري",
     "l": { "e": "CBL 1", "a": "التعلّم بالحالات 1" }
   },
+  "4th-year/4th-s1/periodontics|extra|3": {
+    "e": "History, What to Write, Diagnosis & Instruments",
+    "a": "القصّة وما تكتبه والتشخيص والأدوات",
+    "l": { "e": "CT Exam Prep", "a": "التحضير لامتحان CT" }
+  },
   "4th-year/4th-s1/diagnosis|extra|1": {
     "e": "Case Sheet Guide — every field, pp. 16–24",
     "a": "دليل استمارة الحالة — كلّ حقل، ص 16–24",
