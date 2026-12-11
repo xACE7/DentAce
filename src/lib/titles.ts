@@ -285,6 +285,27 @@ export const TITLES: Record<string, TitleEntry> = {
     "e": "The Normal Distribution Curve",
     "a": "منحني التوزيع الطبيعي"
   },
+  "4th-year/4th-s1/research|16": {
+    "e": "Hypothesis Testing",
+    "a": "اختبار الفرضيات"
+  },
+  "4th-year/4th-s1/research|17": {
+    "e": "Tests of Significance",
+    "a": "اختبارات المعنوية"
+  },
+  "4th-year/4th-s1/research|18": {
+    "e": "Correlation & Regression Analysis",
+    "a": "تحليل الارتباط والانحدار"
+  },
+  "4th-year/4th-s1/research|19": {
+    "e": "EBM — Diagnostic Tests & Treatment Effect",
+    "a": "الطب المبني على البيّنة — الاختبارات التشخيصية وأثر العلاج"
+  },
+  "4th-year/4th-s1/research|20": {
+    "e": "25 MCQs for the Final Exam",
+    "a": "25 سؤال اختيار من متعدّد للامتحان النهائي",
+    "l": { "e": "Formative Exam", "a": "الامتحان التكويني" }
+  },
   "3rd-year/3rd-s1/ocih|1": {
     "e": "Anatomy of Salivary Glands",
     "a": "تشريح الغدد اللعابية"

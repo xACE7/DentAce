@@ -1585,7 +1585,11 @@ export const CONTENT_INDEX: ContentIndex = {
       "12",
       "13",
       "14",
-      "15"
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
     ],
     "test": [
       "1",
@@ -1602,7 +1606,12 @@ export const CONTENT_INDEX: ContentIndex = {
       "12",
       "13",
       "14",
-      "15"
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
     ],
     "pdf": [
       {
@@ -1664,6 +1673,26 @@ export const CONTENT_INDEX: ContentIndex = {
       {
         "token": "15",
         "file": "/4th-year/4th-s1/research/pdf/research-15.pdf"
+      },
+      {
+        "token": "16",
+        "file": "/4th-year/4th-s1/research/pdf/research-16.pdf"
+      },
+      {
+        "token": "17",
+        "file": "/4th-year/4th-s1/research/pdf/research-17.pdf"
+      },
+      {
+        "token": "18",
+        "file": "/4th-year/4th-s1/research/pdf/research-18.pdf"
+      },
+      {
+        "token": "19",
+        "file": "/4th-year/4th-s1/research/pdf/research-19.pdf"
+      },
+      {
+        "token": "20",
+        "file": "/4th-year/4th-s1/research/pdf/research-20.pdf"
       }
     ],
     "extra": []

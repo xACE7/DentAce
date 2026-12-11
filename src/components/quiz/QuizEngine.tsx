@@ -265,7 +265,7 @@ export function QuizEngine({ quiz, year, sem, sub, n, origins, customId, backHre
           <p className="quiz-dua dua">{dua}</p>
           <div className="quiz-score">
             <span>MCQ <b>{scoreQ ? "?" : mcqScore}</b>/{MCQ.length}</span>
-            <span>SAQ <b>{saqScore}</b>/{SAQ.length}</span>
+            {SAQ.length ? <span>SAQ <b>{saqScore}</b>/{SAQ.length}</span> : null}
             <span>Total <b>{scoreQ ? "?" : mcqScore + saqScore}</b>/{total}</span>
           </div>
           {submitted ? <p className="quiz-time">⏱ Time taken: {fmt(examLen - Math.max(0, remain))}</p> : null}
