@@ -68,13 +68,15 @@ export type Unit = { meta: UnitMeta; lecture: Sheet[] };
 export type Mcq = { q: string; img?: string; opts: string[]; correct: number; explain?: string };
 /* A model answer rendered as structure rather than a wall of prose.
    `table` for compare/contrast questions, `list` for "list the…", `steps` for
-   "describe the procedure", `text` for a one-liner. A Saq keeps `a` as the plain
-   fallback (also what search and export read); `ans` overrides it when present. */
+   "describe the procedure", `text` for a one-liner, a bare `h` for a sub-heading over
+   the parts that follow. A Saq keeps `a` as the plain fallback (also what search and
+   export read); `ans` overrides it when present. */
 export type SaqPart =
   | { h?: string; table: { head: string[]; rows: string[][] } }
   | { h?: string; list: string[] }
   | { h?: string; steps: string[] }
-  | { text: string };
+  | { text: string }
+  | { h: string };
 
 export type Saq = { q: string; a: string; ans?: SaqPart[]; keys?: string[][] };
 export type Quiz = { title: string; src?: string; mcqs: Mcq[]; saqs?: Saq[] };

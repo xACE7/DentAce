@@ -15,9 +15,13 @@ import { asset } from "@/lib/asset";
 
 /* A structured SAQ model answer: a table for compare/contrast, a bulleted list for
    "list the…", numbered steps for a procedure, a line of prose otherwise. Falls back
-   to the plain `a` string (parsed, so legacy HTML still works) when `ans` is absent. */
+   to the plain `a` string (parsed, so legacy HTML still works) when `ans` is absent.
+   A bare `{ h }` part is a sub-heading for the parts after it. Every value goes through
+   `html()`, so one malformed part renders empty instead of crashing the whole test page
+   (html-react-parser throws on anything that is not a string). */
+const html = (s: unknown) => parse(typeof s === "string" ? s : s == null ? "" : String(s));
 function SaqAnswer({ parts, plain }: { parts?: SaqPart[]; plain: string }) {
-  if (!parts || !parts.length) return <>{parse(plain || "")}</>;
+  if (!parts || !parts.length) return <>{html(plain)}</>;
   return (
     <>
       {parts.map((pt, i) => {
@@ -29,9 +33,9 @@ function SaqAnswer({ parts, plain }: { parts?: SaqPart[]; plain: string }) {
               <div className="table-wrap">
                 <table className="tbl saq-tbl">
                   <tbody>
-                    <tr>{pt.table.head.map((c, j) => <th key={j}>{parse(c)}</th>)}</tr>
-                    {pt.table.rows.map((r, j) => (
-                      <tr key={j}>{r.map((c, k) => <td key={k}>{parse(c)}</td>)}</tr>
+                    <tr>{(pt.table?.head ?? []).map((c, j) => <th key={j}>{html(c)}</th>)}</tr>
+                    {(pt.table?.rows ?? []).map((r, j) => (
+                      <tr key={j}>{(r ?? []).map((c, k) => <td key={k}>{html(c)}</td>)}</tr>
                     ))}
                   </tbody>
                 </table>
@@ -39,10 +43,11 @@ function SaqAnswer({ parts, plain }: { parts?: SaqPart[]; plain: string }) {
             </div>
           );
         if ("steps" in pt)
-          return <div key={i}>{head}<ol className="saq-steps">{pt.steps.map((x, j) => <li key={j}>{parse(x)}</li>)}</ol></div>;
+          return <div key={i}>{head}<ol className="saq-steps">{(pt.steps ?? []).map((x, j) => <li key={j}>{html(x)}</li>)}</ol></div>;
         if ("list" in pt)
-          return <div key={i}>{head}<ul className="saq-list">{pt.list.map((x, j) => <li key={j}>{parse(x)}</li>)}</ul></div>;
-        return <p className="saq-text" key={i}>{parse(pt.text)}</p>;
+          return <div key={i}>{head}<ul className="saq-list">{(pt.list ?? []).map((x, j) => <li key={j}>{html(x)}</li>)}</ul></div>;
+        if ("text" in pt) return <p className="saq-text" key={i}>{html(pt.text)}</p>;
+        return head;
       })}
     </>
   );

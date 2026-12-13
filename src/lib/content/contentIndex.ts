@@ -1589,7 +1589,8 @@ export const CONTENT_INDEX: ContentIndex = {
       "16",
       "17",
       "18",
-      "19"
+      "19",
+      "20"
     ],
     "test": [
       "1",
@@ -1611,7 +1612,8 @@ export const CONTENT_INDEX: ContentIndex = {
       "17",
       "18",
       "19",
-      "20"
+      "20",
+      "21"
     ],
     "pdf": [
       {
@@ -1693,6 +1695,10 @@ export const CONTENT_INDEX: ContentIndex = {
       {
         "token": "20",
         "file": "/4th-year/4th-s1/research/pdf/research-20.pdf"
+      },
+      {
+        "token": "21",
+        "file": "/4th-year/4th-s1/research/pdf/research-21.pdf"
       }
     ],
     "extra": []

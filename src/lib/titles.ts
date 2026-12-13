@@ -286,22 +286,26 @@ export const TITLES: Record<string, TitleEntry> = {
     "a": "منحني التوزيع الطبيعي"
   },
   "4th-year/4th-s1/research|16": {
+    "e": "Data Presentation",
+    "a": "عرض البيانات"
+  },
+  "4th-year/4th-s1/research|17": {
     "e": "Hypothesis Testing",
     "a": "اختبار الفرضيات"
   },
-  "4th-year/4th-s1/research|17": {
+  "4th-year/4th-s1/research|18": {
     "e": "Tests of Significance",
     "a": "اختبارات المعنوية"
   },
-  "4th-year/4th-s1/research|18": {
+  "4th-year/4th-s1/research|19": {
     "e": "Correlation & Regression Analysis",
     "a": "تحليل الارتباط والانحدار"
   },
-  "4th-year/4th-s1/research|19": {
+  "4th-year/4th-s1/research|20": {
     "e": "EBM — Diagnostic Tests & Treatment Effect",
     "a": "الطب المبني على البيّنة — الاختبارات التشخيصية وأثر العلاج"
   },
-  "4th-year/4th-s1/research|20": {
+  "4th-year/4th-s1/research|21": {
     "e": "25 MCQs for the Final Exam",
     "a": "25 سؤال اختيار من متعدّد للامتحان النهائي",
     "l": { "e": "Formative Exam", "a": "الامتحان التكويني" }
