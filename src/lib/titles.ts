@@ -965,6 +965,11 @@ export const TITLES: Record<string, TitleEntry> = {
     "a": "القصّة وما تكتبه والتشخيص والأدوات",
     "l": { "e": "CT Exam Prep", "a": "التحضير لامتحان CT" }
   },
+  "4th-year/4th-s1/research|extra|1": {
+    "e": "SPSS — Which Test & the Menu Sequence",
+    "a": "SPSS — أيّ اختبار وتسلسل القوائم",
+    "l": { "e": "SPSS Practical", "a": "عمليّ SPSS" }
+  },
   "4th-year/4th-s1/diagnosis|extra|1": {
     "e": "Case Sheet Guide — every field, pp. 16–24",
     "a": "دليل استمارة الحالة — كلّ حقل، ص 16–24",

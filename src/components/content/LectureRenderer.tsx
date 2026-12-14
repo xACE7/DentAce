@@ -4,6 +4,7 @@ import parse from "html-react-parser";
 import { Bi } from "@/lib/content/Bi";
 import { asset } from "@/lib/asset";
 import { HotspotView, QuizBlockView, OrderView, MatchView, RevealView, HiddenTable } from "./Interactive";
+import { SpssSimView } from "./SpssSim";
 import type { Unit, Sheet, Row, Block, Fig, Bilingual } from "@/lib/content/types";
 
 /* React port of render.js — emits the exact chalk-sheet DOM (same classes) from a Unit. */
@@ -101,6 +102,7 @@ function BlockView({ b, id }: { b: Block; id: string }) {
   if ("order" in b) return <OrderView o={b.order} id={id} />;
   if ("match" in b) return <MatchView m={b.match} id={id} />;
   if ("reveal" in b) return <RevealView r={b.reveal} id={id} />;
+  if ("spss" in b) return <SpssSimView s={b.spss} id={id} />;
   if ("doodle" in b) return <div className="fill">{parse(b.doodle)}</div>;
   if ("html" in b) return <>{parse(b.html)}</>;
   return null;

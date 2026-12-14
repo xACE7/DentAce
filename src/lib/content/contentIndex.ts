@@ -1701,7 +1701,9 @@ export const CONTENT_INDEX: ContentIndex = {
         "file": "/4th-year/4th-s1/research/pdf/research-21.pdf"
       }
     ],
-    "extra": []
+    "extra": [
+      "1"
+    ]
   },
   "4th/s2/endodontics": {
     "lecture": [],

@@ -105,7 +105,7 @@ export function seededOrder(n: number, seed: string): number[] {
 export function countInteractive(unit: { lecture: Array<Record<string, unknown>> }): number {
   let n = 0;
   const isIx = (b: Record<string, unknown>) =>
-    "hotspot" in b || "quiz" in b || "order" in b || "match" in b || "reveal" in b ||
+    "hotspot" in b || "quiz" in b || "order" in b || "match" in b || "reveal" in b || "spss" in b ||
     ("table" in b && Array.isArray((b.table as { hide?: unknown[] })?.hide) && ((b.table as { hide: unknown[] }).hide.length > 0));
   for (const sh of unit.lecture || []) {
     for (const r of (sh.rows as Array<{ blk?: Record<string, unknown>[] }>) || [])

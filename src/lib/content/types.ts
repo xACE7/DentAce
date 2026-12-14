@@ -35,8 +35,31 @@ export type Block =
   | { match: { title?: Bilingual; pairs: [Bilingual, Bilingual][] } }
   /** Prompt/answer list where each answer is blurred until tapped. */
   | { reveal: { label?: Bilingual; items: { q: Bilingual; a: Bilingual }[] } }
+  /** Mock SPSS window: click the menu path, move variables into the dialog, press OK. */
+  | { spss: Spss }
   | { doodle: string } // raw inline SVG decoration inside a row
   | { html: string }; // escape hatch for anything exotic (keeps conversion faithful)
+
+/* ---- SPSS simulator (components/content/SpssSim.tsx) ----
+   `path` is the exact menu chain as SPSS labels it, last item = the dialog to open,
+   e.g. ["Analyze","Compare Means","Independent-Samples T Test..."].
+   `vars` are the dialog's variable list ("Label [name]" reads like SPSS); each slot
+   is a target box and the variables that belong in it. `pre` lists choices made
+   before moving variables (Scatter/Dot → Simple Scatter → Define); `then` lists the extra
+   clicks inside the dialog (Define Groups…, Statistics… → Chi-square) that the
+   student ticks before OK. `out` mocks the Output Viewer; `read` interprets it. */
+export type SpssSlot = { label: string; answer: string[] };
+export type SpssTable = { title: string; head: string[]; rows: string[][] };
+export type Spss = {
+  task: Bilingual;
+  path: string[];
+  vars?: string[];
+  pre?: Bilingual[];
+  slots?: SpssSlot[];
+  then?: Bilingual[];
+  out?: SpssTable[];
+  read?: Bilingual;
+};
 
 export type Row = { reverse?: boolean; blk?: Block[]; figs?: Fig[] };
 
