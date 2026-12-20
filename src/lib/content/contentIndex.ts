@@ -1162,7 +1162,8 @@ export const CONTENT_INDEX: ContentIndex = {
       "5",
       "6",
       "7",
-      "8"
+      "8",
+      "9"
     ],
     "test": [
       "1",
@@ -1172,7 +1173,8 @@ export const CONTENT_INDEX: ContentIndex = {
       "5",
       "6",
       "7",
-      "8"
+      "8",
+      "9"
     ],
     "pdf": [
       {
@@ -1202,6 +1204,10 @@ export const CONTENT_INDEX: ContentIndex = {
       {
         "token": "8",
         "file": "/4th-year/4th-s1/endodontics/pdf/endodontics-8.pdf"
+      },
+      {
+        "token": "9",
+        "file": "/4th-year/4th-s1/endodontics/pdf/endodontics-9.pdf"
       }
     ],
     "extra": []
@@ -1314,7 +1320,8 @@ export const CONTENT_INDEX: ContentIndex = {
       "11",
       "12",
       "13",
-      "14"
+      "14",
+      "15"
     ],
     "test": [
       "1",
@@ -1330,7 +1337,8 @@ export const CONTENT_INDEX: ContentIndex = {
       "11",
       "12",
       "13",
-      "14"
+      "14",
+      "15"
     ],
     "pdf": [
       {
@@ -1396,6 +1404,10 @@ export const CONTENT_INDEX: ContentIndex = {
       {
         "token": "14",
         "file": "/4th-year/4th-s1/fixed/pdf/fixed-14.pdf"
+      },
+      {
+        "token": "15",
+        "file": "/4th-year/4th-s1/fixed/pdf/fixed-15.pdf"
       }
     ],
     "extra": []
@@ -1412,7 +1424,10 @@ export const CONTENT_INDEX: ContentIndex = {
       "8",
       "9",
       "10",
-      "11"
+      "11",
+      "12",
+      "13",
+      "14"
     ],
     "test": [
       "1",
@@ -1425,7 +1440,10 @@ export const CONTENT_INDEX: ContentIndex = {
       "8",
       "9",
       "10",
-      "11"
+      "11",
+      "12",
+      "13",
+      "14"
     ],
     "pdf": [
       {
@@ -1495,6 +1513,18 @@ export const CONTENT_INDEX: ContentIndex = {
       {
         "token": "11",
         "file": "/4th-year/4th-s1/periodontics/pdf/periodontics-11.pdf"
+      },
+      {
+        "token": "12",
+        "file": "/4th-year/4th-s1/periodontics/pdf/periodontics-12.pdf"
+      },
+      {
+        "token": "13",
+        "file": "/4th-year/4th-s1/periodontics/pdf/periodontics-13.pdf"
+      },
+      {
+        "token": "14",
+        "file": "/4th-year/4th-s1/periodontics/pdf/periodontics-14.pdf"
       }
     ],
     "extra": [
@@ -1736,6 +1766,10 @@ export const CONTENT_INDEX: ContentIndex = {
       {
         "token": "8",
         "file": "/4th-year/4th-s1/endodontics/pdf/endodontics-8.pdf"
+      },
+      {
+        "token": "9",
+        "file": "/4th-year/4th-s1/endodontics/pdf/endodontics-9.pdf"
       }
     ],
     "extra": []
@@ -1870,6 +1904,10 @@ export const CONTENT_INDEX: ContentIndex = {
       {
         "token": "14",
         "file": "/4th-year/4th-s1/fixed/pdf/fixed-14.pdf"
+      },
+      {
+        "token": "15",
+        "file": "/4th-year/4th-s1/fixed/pdf/fixed-15.pdf"
       }
     ],
     "extra": []
@@ -1945,6 +1983,18 @@ export const CONTENT_INDEX: ContentIndex = {
       {
         "token": "11",
         "file": "/4th-year/4th-s1/periodontics/pdf/periodontics-11.pdf"
+      },
+      {
+        "token": "12",
+        "file": "/4th-year/4th-s1/periodontics/pdf/periodontics-12.pdf"
+      },
+      {
+        "token": "13",
+        "file": "/4th-year/4th-s1/periodontics/pdf/periodontics-13.pdf"
+      },
+      {
+        "token": "14",
+        "file": "/4th-year/4th-s1/periodontics/pdf/periodontics-14.pdf"
       }
     ],
     "extra": []

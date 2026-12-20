@@ -137,6 +137,10 @@ export const TITLES: Record<string, TitleEntry> = {
     "e": "Cleaning & Shaping II — Irrigants",
     "a": "التنظيف والتشكيل 2 — المرويات"
   },
+  "4th-year/4th-s1/endodontics|9": {
+    "e": "Cleaning & Shaping III — NiTi Rotary & Procedural Errors",
+    "a": "التنظيف والتشكيل 3 — المبارد الدوّارة والأخطاء الإجرائية"
+  },
   "4th-year/4th-s1/periodontics|1": {
     "e": "Biofilm & Periodontal Microbiology",
     "a": "الغشاء الحيوي وميكروبيولوجيا اللثة"
@@ -181,6 +185,18 @@ export const TITLES: Record<string, TitleEntry> = {
     "e": "Scaling and Root Planing 2",
     "a": "التقليح وتسوية الجذر 2"
   },
+  "4th-year/4th-s1/periodontics|12": {
+    "e": "Mechanical Plaque Control",
+    "a": "التحكّم الميكانيكي باللويحة"
+  },
+  "4th-year/4th-s1/periodontics|13": {
+    "e": "Chemical Plaque Control",
+    "a": "التحكّم الكيميائي باللويحة"
+  },
+  "4th-year/4th-s1/periodontics|14": {
+    "e": "Furcation Involvement",
+    "a": "إصابة المفترق الجذري"
+  },
   "4th-year/4th-s1/oral-surgery|1": {
     "e": "Instruments in Oral Surgery",
     "a": "أدوات جراحة الفم"
@@ -212,6 +228,10 @@ export const TITLES: Record<string, TitleEntry> = {
   "4th-year/4th-s1/fixed|14": {
     "e": "Dental Waxes",
     "a": "الشموع السنّية"
+  },
+  "4th-year/4th-s1/fixed|15": {
+    "e": "Wax Patterns & Metal Framework Design",
+    "a": "أنماط الشمع وتصميم الهيكل المعدني"
   },
   "4th-year/4th-s1/operative|1": {
     "e": "Examination, Diagnosis & Treatment Planning I",
